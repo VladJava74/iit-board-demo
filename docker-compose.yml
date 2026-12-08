@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: iit-board-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: iit_board
+      POSTGRES_USER: iit_user
+      POSTGRES_PASSWORD: iit_secret_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iit_user -d iit_board"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    container_name: iit-board-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATABASE_URL: postgres://iit_user:iit_secret_password@db:5432/iit_board
+    volumes:
+      - ./data:/app/data
+
+volumes:
+  pgdata:

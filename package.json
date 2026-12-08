@@ -1,1 +1,18 @@
-{"name":"iit-board-disposable-demo","version":"0.1.0","private":true,"type":"module","scripts":{"start":"node --experimental-strip-types server.ts","build":"tsc"},"devDependencies":{"typescript":"^5.8.3"}}
+{
+  "name": "iit-board",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node server.ts"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
+    "typescript": "^5.7.0"
+  }
+}
