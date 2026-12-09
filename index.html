@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ИИТ БОРДА — Студенческий портал ИИТ</title>
+  <title>ИИТ БОРД — Студенческий портал ИИТ</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header>
     <div class="head">
       <button class="brand" data-nav="Главная">
-        <span class="logo">>_</span> ИИТ БОРДА
+        <span class="logo">>_</span> ИИТ БОРД
       </button>
       <nav id="nav"></nav>
       <div class="head-actions">
@@ -27,7 +27,7 @@
   <main id="app"></main>
 
   <footer>
-    ИИТ БОРДА · Портал студентов Института информационных технологий
+    ИИТ БОРД · Портал студентов Института информационных технологий
   </footer>
 
   <dialog id="modal">
@@ -35,5 +35,143 @@
   </dialog>
 
   <script type="module" src="/js/main.js"></script>
+<!-- COURSE_COLLAPSE_SCRIPT -->
+<script>
+(function () {
+  const STORAGE_KEY = 'iit_collapsed_courses_v1';
+  const COURSE_RE = /^[1-6]\s*курс(?:\b|\s|\(|$)/i;
+
+  function getSavedState() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch {
+      return {};
+    }
+  }
+
+  function saveState(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {}
+  }
+
+  function findCourseTitleNodes(root) {
+    const candidates = root.querySelectorAll('h1, h2, h3, h4, h5, strong, b, div, span');
+    const result = [];
+    for (const el of candidates) {
+      if (el.closest('[data-course-header]')) continue;
+      const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!text || text.length > 45) continue;
+      if (!COURSE_RE.test(text)) continue;
+      const hasMatchingChild = Array.from(el.children).some((ch) =>
+        COURSE_RE.test((ch.textContent || '').replace(/\s+/g, ' ').trim())
+      );
+      if (!hasMatchingChild) {
+        result.push(el);
+      }
+    }
+    return result;
+  }
+
+  function resolveHeaderBlock(titleEl) {
+    let header = titleEl;
+    const parent = titleEl.parentElement;
+    if (
+      parent &&
+      parent !== document.body &&
+      parent.children.length <= 4 &&
+      (parent.textContent || '').trim().length < 120 &&
+      !parent.querySelector('ul, ol, table, article, form')
+    ) {
+      header = parent;
+    }
+    return header;
+  }
+
+  function applyCollapse(header, collapsed) {
+    header.setAttribute('data-collapsed', collapsed ? '1' : '0');
+    const arrow = header.querySelector('.iit-course-arrow');
+    if (arrow) arrow.textContent = collapsed ? '▸' : '▾';
+
+    const container = header.parentElement;
+    if (!container) return;
+
+    const courseHeadersInContainer = Array.from(container.children).filter((ch) =>
+      ch.hasAttribute('data-course-header')
+    );
+
+    if (courseHeadersInContainer.length <= 1 && container !== document.body && container.tagName !== 'MAIN') {
+      container.classList.toggle('iit-course-card-collapsed', collapsed);
+      Array.from(container.children).forEach((child) => {
+        if (child === header) return;
+        child.style.display = collapsed ? 'none' : '';
+      });
+    } else {
+      let sib = header.nextElementSibling;
+      while (sib && !sib.hasAttribute('data-course-header')) {
+        sib.style.display = collapsed ? 'none' : '';
+        sib = sib.nextElementSibling;
+      }
+    }
+  }
+
+  function enhanceCourseBlocks() {
+    const state = getSavedState();
+    const titleNodes = findCourseTitleNodes(document.body);
+
+    for (const titleEl of titleNodes) {
+      const header = resolveHeaderBlock(titleEl);
+      if (header.hasAttribute('data-course-header')) continue;
+
+      const rawTitle = (titleEl.textContent || '').replace(/\s+/g, ' ').trim();
+      const key = rawTitle.toLowerCase();
+
+      header.setAttribute('data-course-header', key);
+      header.classList.add('iit-course-header');
+      header.title = 'Нажмите, чтобы свернуть или развернуть';
+
+      const arrow = document.createElement('span');
+      arrow.className = 'iit-course-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '▾';
+      titleEl.prepend(arrow);
+
+      header.addEventListener('click', function (e) {
+        const interactive = e.target.closest('a, button, input, select, textarea');
+        if (interactive && interactive !== header) return;
+        const current = getSavedState();
+        const nextCollapsed = header.getAttribute('data-collapsed') !== '1';
+        current[key] = nextCollapsed;
+        saveState(current);
+        applyCollapse(header, nextCollapsed);
+      });
+    }
+
+    document.querySelectorAll('[data-course-header]').forEach((header) => {
+      const key = header.getAttribute('data-course-header');
+      applyCollapse(header, Boolean(state[key]));
+    });
+  }
+
+  let scheduled = false;
+  function scheduleEnhance() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      enhanceCourseBlocks();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleEnhance);
+  } else {
+    scheduleEnhance();
+  }
+
+  const observer = new MutationObserver(scheduleEnhance);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>

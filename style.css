@@ -612,3 +612,53 @@ dialog::backdrop {
     font-size: 12px;
   }
 }
+/* COMFORTABLE_TYPOGRAPHY */
+html {
+  font-size: 18px;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+input, textarea, select, button {
+  font-size: 0.95rem;
+}
+
+small, .muted, .hint, .meta {
+  font-size: 0.88rem;
+}
+/* NAV_LINKS_TYPOGRAPHY */
+header nav a,
+header nav button,
+.topbar nav a,
+.topbar nav button,
+.navbar a,
+.nav-link {
+  font-size: 1.08rem !important;
+  font-weight: 500;
+}
+/* COURSE_COLLAPSE_CSS */
+.iit-course-header {
+  cursor: pointer;
+  user-select: none;
+  border-radius: 10px;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.iit-course-header:hover {
+  opacity: 0.88;
+}
+
+.iit-course-arrow {
+  display: inline-block;
+  width: 1.1em;
+  margin-right: 0.35em;
+  font-size: 0.95em;
+  opacity: 0.75;
+}
+
+.iit-course-card-collapsed {
+  padding-bottom: 0.9rem !important;
+}

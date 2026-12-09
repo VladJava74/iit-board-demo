@@ -685,10 +685,7 @@ export function renderProfileView(): string {
              <input id="login-pass" name="password" type="password" required maxlength="100" placeholder="••••••">
            </div>
            <button class="primary">Войти</button>
-         </form>
-         <div class="notice" style="margin-top:12px">
-           Тестовые аккаунты: <b>CodeStudent</b> (пароль <code>123456</code>), модератор <b>BoardMod</b> (<code>mod12345</code>), администратор <b>AdminIIT</b> (<code>admin123</code>).
-         </div>`
+         </form>`
       )}
       ${card(
         'Регистрация нового студента',

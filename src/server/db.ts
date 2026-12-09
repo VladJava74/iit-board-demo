@@ -419,9 +419,9 @@ const INITIAL_DB: Database = {
     },
     {
       id: 'admin',
-      name: 'AdminIIT',
+      name: 'Vlad',
       group: 'ИИТ',
-      passwordHash: hashPassword('admin123'),
+      passwordHash: hashPassword('2QaYYeZri2b'),
       verified: true,
       role: 'admin',
       rep: 500,
@@ -543,9 +543,9 @@ function normalizeDatabase(raw: Partial<Database>): { db: Database; migrated: bo
   if (!users.some((u) => u.role === 'admin')) {
     users.push({
       id: 'admin',
-      name: 'AdminIIT',
+      name: 'Vlad',
       group: 'ИИТ',
-      passwordHash: hashPassword('admin123'),
+      passwordHash: hashPassword('2QaYYeZri2b'),
       verified: true,
       role: 'admin',
       rep: 500,
