@@ -2,3 +2,5 @@ node_modules/
 public/js/
 data/
 .env
+*.bak
+deploy.tar.gz
