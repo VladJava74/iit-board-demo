@@ -1,0 +1,4 @@
+bratvladik1.fvds.ru {
+    encode gzip
+    reverse_proxy app:3000
+}

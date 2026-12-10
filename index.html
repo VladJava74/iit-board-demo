@@ -4,7 +4,63 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ИИТ БОРД — Студенческий портал ИИТ</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=3">
+<style id="iit-layout-fix">
+*, *::before, *::after { box-sizing: border-box !important; }
+html, body { max-width: 100% !important; overflow-x: hidden !important; margin: 0 !important; }
+main {
+  max-width: 1120px !important;
+  width: 100% !important;
+  margin: 24px auto !important;
+  padding: 0 24px !important;
+}
+.topline, .wide, .stack, .card {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.card {
+  padding: 24px 28px !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+.md, .md p, .md li, .md ul, .md ol, .md blockquote {
+  max-width: 100% !important;
+  overflow-wrap: break-word !important;
+}
+h1 { font-size: 1.7rem !important; line-height: 1.3 !important; font-weight: 700 !important; margin: 0.4rem 0 0.8rem !important; }
+h2, h2.md-h { font-size: 1.45rem !important; line-height: 1.35 !important; font-weight: 700 !important; margin: 1.5rem 0 0.75rem !important; }
+h3, h3.md-h { font-size: 1.32rem !important; line-height: 1.35 !important; font-weight: 700 !important; margin: 1.6rem 0 0.75rem !important; padding-bottom: 0.35rem !important; border-bottom: 1px solid rgba(128, 128, 128, 0.28) !important; }
+h4, h4.md-h { font-size: 1.15rem !important; line-height: 1.4 !important; font-weight: 700 !important; margin: 1.2rem 0 0.5rem !important; }
+.md p > strong:only-child, .md p > b:only-child {
+  display: block;
+  font-size: 1.28rem;
+  line-height: 1.35;
+  margin-top: 1.3rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+}
+.katex-display {
+  display: block !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  padding: 0.45rem 0 !important;
+}
+.katex {
+  display: inline !important;
+  overflow: visible !important;
+}
+</style>
+<script>
+window.addEventListener('click', function (e) {
+  if (e.target && e.target.closest('button, a')) {
+    window.scrollTo({ left: 0 });
+  }
+});
+</script>
 </head>
 <body>
   <header>
@@ -170,6 +226,33 @@
   }
 
   const observer = new MutationObserver(scheduleEnhance);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+<!-- KATEX_MATH_SUPPORT -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script>
+(function () {
+  function renderAllMath() {
+    if (typeof renderMathInElement !== 'function' || !document.body) return;
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'input'],
+      throwOnError: false
+    });
+  }
+  let timer = null;
+  function scheduleMath() {
+    clearTimeout(timer);
+    timer = setTimeout(renderAllMath, 60);
+  }
+  window.addEventListener('load', renderAllMath);
+  const observer = new MutationObserver(scheduleMath);
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
